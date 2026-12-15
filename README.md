@@ -21,7 +21,7 @@ Make sure you have the following installed:
 **1. Clone the repository**
 
 ```bash
-git clone <repo_url> docker-and-kubernetes
+git clone https://github.com/codeme254/docker-and-kubernetes docker-and-kubernetes
 ```
 
 **2. Navigate into the project directory**
