@@ -33,6 +33,70 @@ export default defineConfig({
               },
             ],
           },
+          {
+            text: "Docker Images and Containers: The Core Building Blocks",
+            collapsed: true,
+            base: "/images-and-containers/",
+            items: [
+              { text: "Images and Containers: What and Why", link: "index.md" },
+              {
+                text: "Running Pre-Built Images",
+                link: "running-pre-built-images.md",
+              },
+              {
+                text: "Building Our Own Image With a Dockerfile",
+                link: "building-our-own-image-with-a-dockerfile.md",
+              },
+              {
+                text: "Running a Container From Our Own Image",
+                link: "running-a-container-from-our-own-image.md",
+              },
+              { text: "Images are Read-Only", link: "images-are-read-only.md" },
+              {
+                text: "Understanding Image Layers",
+                link: "understanding-image-layers.md",
+              },
+              {
+                text: "Stopping and Restarting Containers",
+                link: "stopping-and-restarting-containers.md",
+              },
+              {
+                text: "Attached and Detached Containers",
+                link: "attached-and-detached-containers.md",
+              },
+              { text: "Interactive Mode", link: "interactive-mode.md" },
+              {
+                text: "Deleting Images and Containers",
+                link: "deleting-images-and-containers.md",
+              },
+              {
+                text: "Removing Stopped Containers Automatically",
+                link: "removing-stopped-containers-automatically.md",
+              },
+              { text: "Inspecting Images", link: "inspecting-images.md" },
+              {
+                text: "Copying Files Into and From A Container",
+                link: "copying-files-into-and-from-a-container.md",
+              },
+              {
+                text: "Naming and Tagging Images and Containers",
+                link: "naming-and-tagging-containers-and-images.md",
+              },
+              {
+                text: "Sharing Images &mdash; Overview",
+                link: "sharing-images-overview.md",
+              },
+              {
+                text: "Pushing Images to Docker Hub",
+                link: "pushing-images-to-docker.md",
+              },
+              {
+                text: "Pulling and Using Shared Images",
+                link: "pulling-and-using-shared-images.md",
+              },
+              { text: "Module Summary", link: "module-summary.md" },
+            ],
+          },
         ],
       },
     ],
