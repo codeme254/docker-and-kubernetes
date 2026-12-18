@@ -4,17 +4,17 @@ In this hands-on, we are going to **dockerize a Node app**.
 
 Start by copying the following files.
 
-File: `node-app/server.js`
+File: `goals-app/server.js`
 
-<<< @../../examples/node-app/server.js{js}
+<<< @../../examples/goals-app/server.js{js}
 
-File: `node-app/package.json`
+File: `goals-app/package.json`
 
-<<< @../../examples/node-app/package.json{json}
+<<< @../../examples/goals-app/package.json{json}
 
-File: `node-app/public/styles.css`
+File: `goals-app/public/styles.css`
 
-<<< @../../examples/node-app/public/styles.css{css}
+<<< @../../examples/goals-app/public/styles.css{css}
 
 ## Running the app without Docker (for comparison)
 
