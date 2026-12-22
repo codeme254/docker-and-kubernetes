@@ -97,6 +97,35 @@ export default defineConfig({
               { text: "Module Summary", link: "module-summary.md" },
             ],
           },
+          {
+            text: "Managing Data and Working With Volumes",
+            collapsed: true,
+            base: "/managing-data-and-working-with-volumes/",
+            items: [
+              { text: "Types of Data", link: "types-of-data.md" },
+              { text: "Project Setup", link: "project-setup.md" },
+              {
+                text: "Building the Demo App",
+                link: "building-the-demo-app.md",
+              },
+              { text: "Introducing Volumes", link: "introducing-volumes.md" },
+              {
+                text: "Creating and Using a Volume",
+                link: "creating-and-using-a-volume.md",
+              },
+              { text: "Bind Mounts", link: "bind-mounts.md" },
+              { text: "Read Only Volumes", link: "read-only-volumes.md" },
+              {
+                text: "Managing Docker Volumes",
+                link: "managing-docker-volumes.md",
+              },
+              {
+                text: "Working With Environment Variables",
+                link: "working-with-environment-variables.md",
+              },
+              { text: "Module Summary", link: "summary.md" },
+            ],
+          },
         ],
       },
     ],
