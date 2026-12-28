@@ -126,6 +126,19 @@ export default defineConfig({
               { text: "Module Summary", link: "summary.md" },
             ],
           },
+          {
+            text: "Networking: Cross-Container Communication",
+            collapsed: true,
+            base: "/networking/",
+            items: [
+              { text: "Project Setup", link: "project-setup.md" },
+              { text: "Container to WWW Communication", link: "container-to-www-communication.md" },
+              { text: "Container to Host Communication", link: "container-to-host-communication.md" },
+              { text: "Container to Container Communication", link: "container-to-container-communication.md" },
+              { text: "Docker Networks", link: "docker-networks.md" },
+              { text: "Module Summary", link: "summary.md" },
+            ]
+          }
         ],
       },
     ],
