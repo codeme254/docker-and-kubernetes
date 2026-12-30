@@ -1,0 +1,41 @@
+services:
+  mongodb:
+    container_name: mongodb
+    image: 'mongo:5'
+    volumes:
+      - data:/data/db
+    environment:
+      # You can specify environment variables as key values
+      - SAMPLE_KEY=SAMPLE_VALUE
+    env_file:
+      # List all files that should be used to set environment variables for this service
+      - ./backend/mongo.env
+  backend:
+    depends_on:
+      - mongodb
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - '80:80'
+    volumes:
+      - logs:/app/logs
+      - /app/node_modules
+      - ./backend:/app # You don't need an absolute path for bind mounts!
+    env_file:
+      - ./backend/.env
+  frontend:
+    depends_on:
+      - mongodb
+      - backend
+    build: ./frontend
+    ports:
+      - "3000:5173"
+    volumes:
+      - /app/node_modules
+      - ./frontend:/app
+    stdin_open: true
+    tty: true
+volumes:
+  data:
+  logs:

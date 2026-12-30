@@ -184,6 +184,19 @@ export default defineConfig({
               },
             ],
           },
+          {
+            text: "Docker Compose: Multi-Container Orchestration",
+            collapsed: true,
+            base: "/multi-container-orchestration/",
+            items: [
+              { text: "Docker Compose: What and Why", link: "docker-compose-what-and-why.md" },
+              { text: "Creating a Compose File", link: "creating-a-compose-file.md" },
+              { text: "Docker Compose Up and Down", link: "docker-compose-up-and-down.md" },
+              { text: "Installing Docker Compose on Linux", link: "installing-docker-compose-on-linux.md" },
+              { text: "Understanding Container Names", link: "understanding-container-names.md" },
+              { text: "Module Summary", link: "summary.md" },
+            ]
+          }
         ],
       },
     ],
