@@ -15,11 +15,11 @@ docker stop goals-node
 
 We add three mounts:
 
-| Purpose | Type | Flag |
-|--|--|--|
-| Log files (permanent data) | Named volume | `-v logs:/app/logs` |
-| Live source code | Bind mount | `-v "$(pwd)":/app` (run from the `backend` folder) |
-| Node modules | Anonymous volume | `-v /app/node_modules` |
+| Purpose                    | Type             | Flag                                               |
+| -------------------------- | ---------------- | -------------------------------------------------- |
+| Log files (permanent data) | Named volume     | `-v logs:/app/logs`                                |
+| Live source code           | Bind mount       | `-v "$(pwd)":/app` (run from the `backend` folder) |
+| Node modules               | Anonymous volume | `-v /app/node_modules`                             |
 
 As in the bind mounts lecture, the **more specific container path wins**. `/app/logs` and `/app/node_modules` are mounted on top of the `/app` bind mount, so the logs go to the volume and the image's `node_modules` stays visible.
 
@@ -156,12 +156,12 @@ Right now the MongoDB credentials are hard-coded in `app.js`. That puts them in 
 const {
   MONGODB_USERNAME,
   MONGODB_PASSWORD,
-  MONGODB_HOST = 'mongodb',
-  MONGODB_NAME = 'course-goals',
+  MONGODB_HOST = "mongodb",
+  MONGODB_NAME = "course-goals",
 } = process.env;
 
 if (!MONGODB_USERNAME || !MONGODB_PASSWORD) {
-  console.error('MONGODB_USERNAME and MONGODB_PASSWORD must be set');
+  console.error("MONGODB_USERNAME and MONGODB_PASSWORD must be set");
   process.exit(1);
 }
 
@@ -176,13 +176,13 @@ mongoose.connect(
   },
   (err) => {
     if (err) {
-      console.error('FAILED TO CONNECT TO MONGODB');
+      console.error("FAILED TO CONNECT TO MONGODB");
       console.error(err);
     } else {
-      console.log('CONNECTED TO MONGODB');
+      console.log("CONNECTED TO MONGODB");
       app.listen(80);
     }
-  }
+  },
 );
 ```
 

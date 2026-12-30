@@ -39,10 +39,10 @@ Edit a component and look at the page. **Nothing changes.**
 
 Two different Vite:
 
-| Problem | Symptom | Fix |
-|--|--|--|
-| Vite listens only on the container's own `localhost` | The page doesn't load at all | `server.host: true` (already done in the earlier lecture) |
-| File-change events don't cross the bind mount | The page loads, but edits are never noticed | `server.watch.usePolling: true` |
+| Problem                                              | Symptom                                     | Fix                                                       |
+| ---------------------------------------------------- | ------------------------------------------- | --------------------------------------------------------- |
+| Vite listens only on the container's own `localhost` | The page doesn't load at all                | `server.host: true` (already done in the earlier lecture) |
+| File-change events don't cross the bind mount        | The page loads, but edits are never noticed | `server.watch.usePolling: true`                           |
 
 Here the page loads, so we have the **second** problem. Vite relies on OS file-change events (inotify on Linux). Your files live on the **Windows** filesystem, and Docker mounts them into a Linux VM. Windows changes the file, but the notification often never reaches the container, so Vite never learns that anything changed.
 
@@ -51,16 +51,13 @@ Here the page loads, so we have the **second** problem. Vite relies on OS file-c
 Add the `watch` block to `vite.config.js`:
 
 ```js {15-17}
-import react, { reactCompilerPreset } from '@vitejs/plugin-react'
-import babel from '@rolldown/plugin-babel'
-import { defineConfig } from 'vite'
+import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import babel from "@rolldown/plugin-babel";
+import { defineConfig } from "vite";
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [
-    react(),
-    babel({ presets: [reactCompilerPreset()] })
-  ],
+  plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
 
   server: {
     host: true,
@@ -69,7 +66,7 @@ export default defineConfig({
       usePolling: true,
     },
   },
-})
+});
 ```
 
 Polling makes Vite check file timestamps on a timer instead of waiting for events, so it works regardless of what the filesystem reports.

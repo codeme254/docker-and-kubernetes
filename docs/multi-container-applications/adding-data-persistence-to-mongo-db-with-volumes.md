@@ -91,20 +91,20 @@ mongodb://USERNAME:PASSWORD@HOST:PORT/DATABASE?authSource=admin
 ```js
 mongoose.connect(
   // username and password added
-  'mongodb://admin:1234@mongodb:27017/course-goals?authSource=admin',
+  "mongodb://admin:1234@mongodb:27017/course-goals?authSource=admin",
   {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   },
   (err) => {
     if (err) {
-      console.error('FAILED TO CONNECT TO MONGODB');
+      console.error("FAILED TO CONNECT TO MONGODB");
       console.error(err);
     } else {
-      console.log('CONNECTED TO MONGODB');
+      console.log("CONNECTED TO MONGODB");
       app.listen(80);
     }
-  }
+  },
 );
 ```
 
@@ -167,9 +167,9 @@ The database is already unreachable from outside Docker, since we removed its pu
 
 ## Summary
 
-| Goal | How |
-|--|--|
-| Keep data after container removal | Named volume on the image's data path: `-v data:/data/db` |
-| Require a login | `MONGO_INITDB_ROOT_USERNAME` and `MONGO_INITDB_ROOT_PASSWORD` |
-| Backend logs in | Credentials in the connection string, plus `?authSource=admin` |
+| Goal                                    | How                                                            |
+| --------------------------------------- | -------------------------------------------------------------- |
+| Keep data after container removal       | Named volume on the image's data path: `-v data:/data/db`      |
+| Require a login                         | `MONGO_INITDB_ROOT_USERNAME` and `MONGO_INITDB_ROOT_PASSWORD`  |
+| Backend logs in                         | Credentials in the connection string, plus `?authSource=admin` |
 | Changed credentials but nothing happens | The volume is already initialized, so delete it (and its data) |

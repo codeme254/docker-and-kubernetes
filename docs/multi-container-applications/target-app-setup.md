@@ -6,11 +6,11 @@ The full source code is on [GitHub](https://github.com/codeme254/docker-and-kube
 
 ## The three building blocks
 
-| Building block | Technology | Container's job |
-|--|--|--|
-| **Database** | MongoDB | Stores and fetches the data |
-| **Backend** | Node.js REST API | Talks to the database and exposes endpoints |
-| **Frontend** | React SPA (built with Vite) | The UI that runs in the browser and calls the backend |
+| Building block | Technology                  | Container's job                                       |
+| -------------- | --------------------------- | ----------------------------------------------------- |
+| **Database**   | MongoDB                     | Stores and fetches the data                           |
+| **Backend**    | Node.js REST API            | Talks to the database and exposes endpoints           |
+| **Frontend**   | React SPA (built with Vite) | The UI that runs in the browser and calls the backend |
 
 You don't need to know what a REST API or a Single Page Application is. In short, the frontend asks the backend for data, and the backend reads and writes it in the database.
 
@@ -18,18 +18,20 @@ You don't need to know what a REST API or a Single Page Application is. In short
 Although the frontend is served by a container, the React code executes in **your browser**, outside Docker. That affects how it reaches the backend, and we'll deal with it in a later lecture.
 :::
 
-
 ## What we want from each container
 
 **Database (MongoDB)**
+
 - Data must **persist**. It must survive container removal, so it needs a **named volume**.
 - Access must be **restricted**. Only the backend (with credentials) should be able to use it, so we'll enable **authentication** with a username and password.
 
 **Backend (Node.js API)**
+
 - Data must also persist, in this case the **logs** it writes.
 - Source code changes should be reflected **instantly**, so we'll use a **bind mount** plus a file watcher (nodemon).
 
 **Frontend (React)**
+
 - Source code changes should also be reflected **live**, with a bind mount and the dev server's hot reload.
 
 ::: tip Where each earlier lesson shows up
@@ -52,8 +54,8 @@ The course uses Create React App (CRA), which is deprecated. This version uses *
 A Docker-friendly `vite.config.js`:
 
 ```js
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],

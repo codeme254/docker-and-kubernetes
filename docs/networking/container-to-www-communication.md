@@ -50,6 +50,7 @@ The Star Wars API is a free public service, and it has had outages and certifica
 1. **Is the API itself up?** Open the API URL from `app.js` in your browser, or run `curl` on your host. If that fails, it's not a Docker problem, so wait or try again later.
 2. **Does the container have the latest code?** If you edited `app.js` but didn't rebuild the image, the container is running the old code. Rebuild and start a new container.
 3. **Is the app running at all?** Check `docker ps` and `docker logs mongo-app`. If the container exited, the logs say why. Drop `--rm` temporarily if the container disappears before you can read them.
+
 <!-- 4. **Can the container itself reach the internet?** Test from inside it. The slim Node image has no `curl`, but Node does:
 
    ```bash
@@ -57,4 +58,5 @@ The Star Wars API is a free public service, and it has had outages and certifica
    ```
 
    `200` means networking is fine and the problem is in your app code. A DNS or certificate error means the container's connection is the issue. -->
+
 4. **Work network?** Corporate proxies, firewalls, or TLS inspection can block or intercept traffic from containers, even when the host browser works. Errors about certificates or timeouts only from inside the container point here. That's one for IT, or a reason to try the same steps on an EC2 box.

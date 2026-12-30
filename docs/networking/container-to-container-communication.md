@@ -34,7 +34,7 @@ Use the IP address instead of `host.docker.internal`:
 
 ```js
 mongoose.connect(
-  'mongodb://172.17.0.2:27017/swfavorites',
+  "mongodb://172.17.0.2:27017/swfavorites",
   { useNewUrlParser: true },
   (err) => {
     if (err) {
@@ -42,7 +42,7 @@ mongoose.connect(
     } else {
       app.listen(3000);
     }
-  }
+  },
 );
 ```
 
@@ -68,7 +68,7 @@ Route B (this lecture): app container -> 172.17.0.2:27017 ───────�
 ```
 
 - **Route A** goes out to the **host machine**, then comes back in through the port we **published** with `-p 27017:27017`. In the last lecture, the "database on the host" was actually this same container, which is why it worked.
-- **Route B** goes **straight to the container** over Docker's network, using the container's own IP and the port Mongo listens on *inside* it. It never touches the host.
+- **Route B** goes **straight to the container** over Docker's network, using the container's own IP and the port Mongo listens on _inside_ it. It never touches the host.
 
 ::: tip Prove it yourself
 Remove the published port and run the Mongo container again:

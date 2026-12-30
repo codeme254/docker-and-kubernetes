@@ -28,20 +28,20 @@ Update the connection string to use the **container name** as the host name:
 ```js
 mongoose.connect(
   // host.docker.internal replaced with the container name
-  'mongodb://mongodb:27017/course-goals',
+  "mongodb://mongodb:27017/course-goals",
   {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   },
   (err) => {
     if (err) {
-      console.error('FAILED TO CONNECT TO MONGODB');
+      console.error("FAILED TO CONNECT TO MONGODB");
       console.error(err);
     } else {
-      console.log('CONNECTED TO MONGODB');
+      console.log("CONNECTED TO MONGODB");
       app.listen(80);
     }
-  }
+  },
 );
 ```
 
@@ -82,7 +82,7 @@ You might think the fix is to put the React container on `goals-net` and change 
 
 **The React code doesn't run in the React container. It runs in your browser.**
 
-The React container only *serves* the JavaScript files. Once your browser has downloaded them, the code executes on your machine, and the API calls come from the browser.
+The React container only _serves_ the JavaScript files. Once your browser has downloaded them, the code executes on your machine, and the API calls come from the browser.
 
 A Docker network is a private network **between containers**. The browser is not on it, so:
 
@@ -90,11 +90,11 @@ A Docker network is a private network **between containers**. The browser is not
 - Putting the React container on the network changes nothing, because that container isn't the one sending the request.
 - The only way in from the browser is through a **published port** on `localhost`.
 
-| Request | Made by | Route |
-|--|--|--|
+| Request             | Made by         | Route                                |
+| ------------------- | --------------- | ------------------------------------ |
 | Backend to database | A **container** | Network + container name (`mongodb`) |
-| Browser to frontend | The **browser** | Published port (`localhost:3000`) |
-| Browser to backend | The **browser** | Published port (`localhost:80`) |
+| Browser to frontend | The **browser** | Published port (`localhost:3000`)    |
+| Browser to backend  | The **browser** | Published port (`localhost:80`)      |
 
 So the React code keeps calling `http://localhost/...`, unchanged, and the backend needs a published port.
 
@@ -119,11 +119,11 @@ Now the browser's requests to `localhost:80` reach the backend, and the backend 
 
 ## The final picture
 
-| Container | On `goals-net`? | Published port |
-|--|--|--|
-| `mongodb` | Yes | **None** |
-| `goals-node` (backend) | Yes | `80:80`, because the browser calls it |
-| `goals-react` (frontend) | Not needed | `3000:5173`, because the browser loads it |
+| Container                | On `goals-net`? | Published port                            |
+| ------------------------ | --------------- | ----------------------------------------- |
+| `mongodb`                | Yes             | **None**                                  |
+| `goals-node` (backend)   | Yes             | `80:80`, because the browser calls it     |
+| `goals-react` (frontend) | Not needed      | `3000:5173`, because the browser loads it |
 
 <!-- ::: warning Things to know
 - **Port 80 on Windows** is often taken. If `docker run` fails with `port is already allocated`, map another host port (`-p 8080:80`), and update the URL in the React code to `http://localhost:8080`.

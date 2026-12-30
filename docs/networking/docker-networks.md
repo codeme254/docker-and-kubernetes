@@ -4,7 +4,6 @@ A **Docker network** lets containers talk to each other **by name**. Containers 
 
 You attach a container to a network with the `--network` option of `docker run`. The network name is any name of your choice.
 
-
 ## Step 1: Create a network
 
 Unlike volumes, a network is **not created automatically** when you use it. Running a container with `--network some-name` fails if that network doesn't exist yet. Create it first:
@@ -53,7 +52,7 @@ Within a shared network, Docker has a built-in DNS service. A container's **name
 
 ```js
 mongoose.connect(
-  'mongodb://mongodb:27017/swfavorites',
+  "mongodb://mongodb:27017/swfavorites",
   { useNewUrlParser: true },
   (err) => {
     if (err) {
@@ -61,7 +60,7 @@ mongoose.connect(
     } else {
       app.listen(3000);
     }
-  }
+  },
 );
 ```
 
@@ -98,11 +97,11 @@ docker run -d --rm --name mongo-app -p 3000:3000 `
 
 ## Why this is better than the IP address
 
-| | Container IP | Container name on a network |
-|--|--|--|
-| Lookup needed | Yes, with `inspect` each time | No |
-| Survives container recreation | No, the IP can change | **Yes**, the name stays |
-| Hard-coded in the image | A fragile value | A stable name |
+|                               | Container IP                  | Container name on a network |
+| ----------------------------- | ----------------------------- | --------------------------- |
+| Lookup needed                 | Yes, with `inspect` each time | No                          |
+| Survives container recreation | No, the IP can change         | **Yes**, the name stays     |
+| Hard-coded in the image       | A fragile value               | A stable name               |
 
 ## What about the other two scenarios?
 

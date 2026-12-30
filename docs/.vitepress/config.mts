@@ -132,12 +132,21 @@ export default defineConfig({
             base: "/networking/",
             items: [
               { text: "Project Setup", link: "project-setup.md" },
-              { text: "Container to WWW Communication", link: "container-to-www-communication.md" },
-              { text: "Container to Host Communication", link: "container-to-host-communication.md" },
-              { text: "Container to Container Communication", link: "container-to-container-communication.md" },
+              {
+                text: "Container to WWW Communication",
+                link: "container-to-www-communication.md",
+              },
+              {
+                text: "Container to Host Communication",
+                link: "container-to-host-communication.md",
+              },
+              {
+                text: "Container to Container Communication",
+                link: "container-to-container-communication.md",
+              },
               { text: "Docker Networks", link: "docker-networks.md" },
               { text: "Module Summary", link: "summary.md" },
-            ]
+            ],
           },
           {
             text: "Building Multi-Container Applications with Docker",
@@ -145,15 +154,36 @@ export default defineConfig({
             base: "/multi-container-applications/",
             items: [
               { text: "Target App Setup", link: "target-app-setup.md" },
-              { text: "Dockerizing the MongoDB Service", link: "dockerizing-the-mongodb-service.md" },
-              { text: "Dockerizing the Node App", link: "dockerizing-the-node-app.md" },
-              { text: "Dockerizing the React App", link: "dockerizing-the-react-app.md" },
-              { text: "Adding Docker Networks for Efficient Cross-Container Communication", link: "adding-docker-networks.md" },
-              { text: "Adding Data Persistence to MongoDB with Volumes", link: "adding-data-persistence-to-mongo-db-with-volumes.md" },
-              { text: "Volumes, Bind Mounts and Polishing for the NodeJS Container", link: "volumes-bind-mounts-and-polishing-for-the-nodejs-container.md" },
-              { text: "Live Source Code Updates for the React Container", link: "live-source-code-updates-for-the-react-container.md" },
-            ]
-          }
+              {
+                text: "Dockerizing the MongoDB Service",
+                link: "dockerizing-the-mongodb-service.md",
+              },
+              {
+                text: "Dockerizing the Node App",
+                link: "dockerizing-the-node-app.md",
+              },
+              {
+                text: "Dockerizing the React App",
+                link: "dockerizing-the-react-app.md",
+              },
+              {
+                text: "Adding Docker Networks for Efficient Cross-Container Communication",
+                link: "adding-docker-networks.md",
+              },
+              {
+                text: "Adding Data Persistence to MongoDB with Volumes",
+                link: "adding-data-persistence-to-mongo-db-with-volumes.md",
+              },
+              {
+                text: "Volumes, Bind Mounts and Polishing for the NodeJS Container",
+                link: "volumes-bind-mounts-and-polishing-for-the-nodejs-container.md",
+              },
+              {
+                text: "Live Source Code Updates for the React Container",
+                link: "live-source-code-updates-for-the-react-container.md",
+              },
+            ],
+          },
         ],
       },
     ],

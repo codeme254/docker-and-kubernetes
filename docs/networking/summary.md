@@ -6,12 +6,11 @@ A container is an isolated machine with its own network. Inside a container, **`
 
 The module covered three scenarios:
 
-| Scenario | Works out of the box? | What to use |
-|--|--|--|
-| **Container → WWW** | **Yes** | Nothing, use the normal URL |
-| **Container → host machine** | Needs a special name | `host.docker.internal` instead of `localhost` |
-| **Container → container** | Needs a shared network | The **container name** as hostname, on a user-defined network |
-
+| Scenario                     | Works out of the box?  | What to use                                                   |
+| ---------------------------- | ---------------------- | ------------------------------------------------------------- |
+| **Container → WWW**          | **Yes**                | Nothing, use the normal URL                                   |
+| **Container → host machine** | Needs a special name   | `host.docker.internal` instead of `localhost`                 |
+| **Container → container**    | Needs a shared network | The **container name** as hostname, on a user-defined network |
 
 ## Publishing ports vs. networking
 
@@ -31,10 +30,10 @@ The module covered three scenarios:
 
 ```js
 // localhost: wrong inside a container
-'mongodb://localhost:27017/swfavorites'
+"mongodb://localhost:27017/swfavorites";
 
 // host.docker.internal: resolves to the host's IP as seen from the container
-'mongodb://host.docker.internal:27017/swfavorites'
+"mongodb://host.docker.internal:27017/swfavorites";
 ```
 
 - Works out of the box on **Docker Desktop** (Windows and macOS).
@@ -85,7 +84,7 @@ Don't hard-code the target. Read it from an environment variable:
 
 ```js
 const MONGODB_URL =
-  process.env.MONGODB_URL || 'mongodb://localhost:27017/swfavorites';
+  process.env.MONGODB_URL || "mongodb://localhost:27017/swfavorites";
 
 mongoose
   .connect(MONGODB_URL, { useNewUrlParser: true, useUnifiedTopology: true })

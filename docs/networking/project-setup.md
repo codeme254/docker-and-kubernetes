@@ -20,22 +20,22 @@ File: `mongo-app/package.json`
 
 ## Endpoints
 
-| Method | Path | What it does |
-|--|--|--|
-| `GET` | `/favorites` | List saved favorites (from MongoDB) |
+| Method | Path         | What it does                                                                  |
+| ------ | ------------ | ----------------------------------------------------------------------------- |
+| `GET`  | `/favorites` | List saved favorites (from MongoDB)                                           |
 | `POST` | `/favorites` | Save a favorite. JSON body: `name`, `type` (`movie` or `character`) and `url` |
-| `GET` | `/movies` | Fetch movies from the Star Wars API |
-| `GET` | `/people` | Fetch characters from the Star Wars API |
+| `GET`  | `/movies`    | Fetch movies from the Star Wars API                                           |
+| `GET`  | `/people`    | Fetch characters from the Star Wars API                                       |
 
 ## Three communication scenarios
 
 This app is a deliberate setup for the three kinds of networking a container does:
 
-| Scenario | In our app | Question it raises |
-|--|--|--|
-| **Container → WWW** | `/movies` and `/people` call the Star Wars API | Can a container reach the internet? (Yes, by default.) |
-| **Container → host machine** | The app talks to a MongoDB running on **our machine** | What does `localhost` mean inside a container? |
-| **Container → container** | The app talks to a **MongoDB container** | How do two containers find each other? |
+| Scenario                     | In our app                                            | Question it raises                                     |
+| ---------------------------- | ----------------------------------------------------- | ------------------------------------------------------ |
+| **Container → WWW**          | `/movies` and `/people` call the Star Wars API        | Can a container reach the internet? (Yes, by default.) |
+| **Container → host machine** | The app talks to a MongoDB running on **our machine** | What does `localhost` mean inside a container?         |
+| **Container → container**    | The app talks to a **MongoDB container**              | How do two containers find each other?                 |
 
 ::: info No local MongoDB install needed
 You don't have to install MongoDB on Windows. For the "host" scenario, we can run Mongo in a container with its port published (`-p 27017:27017`). From the app's point of view, that's a database running on the host machine, reachable on port 27017. The container-to-container scenario then moves it onto a Docker network.
@@ -53,7 +53,7 @@ It's good practice for each container to do **one thing**: a container for the a
 - Images stay small and focused.
 - Logs and failures are easier to trace.
 
-(More precisely: one *concern* per container. It doesn't have to be literally one process.) We'll follow this with two containers here, and Docker Compose will later make running several of them manageable.
+(More precisely: one _concern_ per container. It doesn't have to be literally one process.) We'll follow this with two containers here, and Docker Compose will later make running several of them manageable.
 
 ## Testing the API: you need an API client
 

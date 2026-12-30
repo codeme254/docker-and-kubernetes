@@ -49,20 +49,20 @@ The container can't connect to MongoDB. The relevant code in `app.js`:
 
 ```js
 mongoose.connect(
-  'mongodb://localhost:27017/course-goals',
+  "mongodb://localhost:27017/course-goals",
   {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   },
   (err) => {
     if (err) {
-      console.error('FAILED TO CONNECT TO MONGODB');
+      console.error("FAILED TO CONNECT TO MONGODB");
       console.error(err);
     } else {
-      console.log('CONNECTED TO MONGODB');
+      console.log("CONNECTED TO MONGODB");
       app.listen(80);
     }
-  }
+  },
 );
 ```
 
@@ -76,20 +76,20 @@ The Mongo container's port is **published on our host machine**, so we can reach
 
 ```js
 mongoose.connect(
-  'mongodb://host.docker.internal:27017/course-goals',
+  "mongodb://host.docker.internal:27017/course-goals",
   {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   },
   (err) => {
     if (err) {
-      console.error('FAILED TO CONNECT TO MONGODB');
+      console.error("FAILED TO CONNECT TO MONGODB");
       console.error(err);
     } else {
-      console.log('CONNECTED TO MONGODB');
+      console.log("CONNECTED TO MONGODB");
       app.listen(80);
     }
-  }
+  },
 );
 ```
 

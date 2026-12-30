@@ -22,7 +22,7 @@ Restore the Mongo connection in `app.js` (undo the temporary changes from the WW
 
 ```js
 mongoose.connect(
-  'mongodb://localhost:27017/swfavorites',
+  "mongodb://localhost:27017/swfavorites",
   { useNewUrlParser: true },
   (err) => {
     if (err) {
@@ -30,7 +30,7 @@ mongoose.connect(
     } else {
       app.listen(3000);
     }
-  }
+  },
 );
 ```
 
@@ -63,7 +63,7 @@ Use it instead of `localhost`:
 
 ```js
 mongoose.connect(
-  'mongodb://host.docker.internal:27017/swfavorites',
+  "mongodb://host.docker.internal:27017/swfavorites",
   { useNewUrlParser: true },
   (err) => {
     if (err) {
@@ -71,7 +71,7 @@ mongoose.connect(
     } else {
       app.listen(3000);
     }
-  }
+  },
 );
 ```
 
@@ -102,12 +102,14 @@ Then `GET http://localhost:3000/favorites` should return it. Our container now t
 For **container → host** communication, replace `localhost` with `host.docker.internal`.
 
 ::: warning Platform differences
+
 - **Docker Desktop (Windows and macOS)**: `host.docker.internal` works out of the box.
 - **Docker Engine on Linux**: it is **not** defined by default. Add it when running the container:
 
   ```bash
   docker run --add-host=host.docker.internal:host-gateway ...
   ```
+
 :::
 
 ## Better: don't hard-code the host in the code
@@ -116,7 +118,7 @@ Editing and rebuilding for every scenario is clumsy, you could use an environmen
 
 ```js
 const MONGODB_URL =
-  process.env.MONGODB_URL || 'mongodb://localhost:27017/swfavorites';
+  process.env.MONGODB_URL || "mongodb://localhost:27017/swfavorites";
 ```
 
 you can change the target at run time, with no rebuild:

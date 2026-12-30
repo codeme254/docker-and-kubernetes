@@ -34,20 +34,17 @@ node_modules
 By default, Vite's dev server listens only on `localhost` **inside the container**, so a published port can't reach it. In `vite.config.js`, add the `server` block:
 
 ```js {10-13}
-import react, { reactCompilerPreset } from '@vitejs/plugin-react'
-import babel from '@rolldown/plugin-babel'
-import { defineConfig } from 'vite'
+import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import babel from "@rolldown/plugin-babel";
+import { defineConfig } from "vite";
 
 export default defineConfig({
-  plugins: [
-    react(),
-    babel({ presets: [reactCompilerPreset()] })
-  ],
+  plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
   server: {
     host: true,
     port: 5173,
   },
-})
+});
 ```
 
 `host: true` makes Vite listen on `0.0.0.0`. The rest of the file is whatever the Vite template generated for you.
@@ -100,15 +97,14 @@ Visit `http://localhost:3000`. The app loads, and you can add goals.
 Earlier we said `-i` keeps STDIN open "even if we're not attached". This is the case where that matters: we run **detached** (`-d`), with nobody typing, yet we still need STDIN open so the process doesn't see EOF. `-t` (the pseudo-terminal) isn't what keeps Vite alive. `-i` alone should be enough, and `-it` is just the conventional pair.
 :::
 
-
 ## Recap: where we are
 
 All three building blocks are now containerized, and they communicate through **published ports**:
 
-| Connection | Route |
-|--|--|
-| Browser to frontend | `localhost:3000`, published (`-p 3000:5173`) |
-| Browser to backend | `localhost:80`, published (`-p 80:80`) |
+| Connection          | Route                                                        |
+| ------------------- | ------------------------------------------------------------ |
+| Browser to frontend | `localhost:3000`, published (`-p 3000:5173`)                 |
+| Browser to backend  | `localhost:80`, published (`-p 80:80`)                       |
 | Backend to database | `host.docker.internal:27017`, through Mongo's published port |
 
 ::: warning Remember: the frontend's calls come from your browser
