@@ -28,7 +28,7 @@ Older materials write `docker-compose` with a hyphen. That was the original stan
 
 ## What Compose is not
 
-- **Not a replacement for Dockerfiles or custom images.** Compose can *build* images from your Dockerfiles, but you still write them.
+- **Not a replacement for Dockerfiles or custom images.** Compose can _build_ images from your Dockerfiles, but you still write them.
 - **Not a replacement for images and containers.** It still creates and runs ordinary containers from ordinary images. It just describes and manages them together.
 - **Not for managing containers across multiple machines.** Compose targets **one host**. Spreading containers over several hosts is a job for an orchestrator such as Kubernetes, which comes later in this course.
 
@@ -62,9 +62,10 @@ volumes:
 ```
 
 ::: info What Compose does for us
+
 - **Networks:** it creates a network for the project automatically, and services reach each other by **service name**. No more `docker network create`.
 - **Teardown:** it removes the containers and that network for us.
 - **Repeatability:** the file lives in your project, so everyone starts the app the same way, and the file is the documentation.
-:::
+  :::
 
 Each `docker run` flag you used in the last module has an equivalent key in the file. The next lecture is where we start translating them.

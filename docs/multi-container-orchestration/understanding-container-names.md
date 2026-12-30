@@ -1,6 +1,6 @@
 # Understanding Container Names
 
-`mongodb`, `backend` and `frontend` in our `compose.yaml` are **service names**, not container names. A service is a *definition*, and a container is a running instance of it.
+`mongodb`, `backend` and `frontend` in our `compose.yaml` are **service names**, not container names. A service is a _definition_, and a container is a running instance of it.
 
 ## How Compose names containers
 
@@ -67,7 +67,7 @@ If you want a fixed container name, use `container_name`:
 services:
   mongodb:
     container_name: mongodb
-    image: 'mongo:5'
+    image: "mongo:5"
     volumes:
       - data:/data/db
     env_file:
@@ -80,16 +80,19 @@ volumes:
 The container is now called `mongodb`, so `docker logs mongodb` and `docker exec mongodb ...` work with it directly.
 
 ::: warning The trade-offs of `container_name`
+
 - **No scaling.** A fixed name allows only one container for that service.
 - **Clashes.** If any other container on the machine (including a leftover from the manual setup, or another Compose project) already uses the name, `up` fails with `name already in use`. This is the project isolation you give up.
 - **You rarely need it.** Compose commands take the **service name**, so use `docker compose logs mongodb` and `docker compose exec mongodb sh` instead.
-:::
+  :::
 
 ::: tip Service name vs. container name in commands
+
 ```bash
 docker compose logs -f backend          # service name (Compose commands)
 docker compose exec backend sh          # service name
 docker logs fullstack-goals-app-backend-1   # container name (plain docker commands)
 ```
+
 Compose commands use **service names**. Plain `docker` commands use **container names**.
 :::

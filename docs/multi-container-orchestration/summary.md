@@ -24,37 +24,37 @@ File name: `compose.yaml` (preferred). `compose.yml`, `docker-compose.yaml` and 
 
 Top-level keys:
 
-| Key | Purpose |
-|--|--|
-| `services` | One child per container definition. You choose the names. |
-| `volumes` | Declares every **named** volume the services use (name only, no value). |
-| `networks` | Custom networks. Optional, because Compose creates a default one. |
+| Key        | Purpose                                                                 |
+| ---------- | ----------------------------------------------------------------------- |
+| `services` | One child per container definition. You choose the names.               |
+| `volumes`  | Declares every **named** volume the services use (name only, no value). |
+| `networks` | Custom networks. Optional, because Compose creates a default one.       |
 
 The service name is also its **hostname** on the project network, so `mongodb://mongodb:27017/...` keeps working.
 
 ## `docker run` flag to Compose key
 
-| `docker run` | Compose |
-|--|--|
-| image name | `image: 'mongo:5'` |
-| `docker build` + run | `build: ./backend` or `build: { context: ..., dockerfile: ... }` |
-| `-p HOST:CONTAINER` | `ports: ['80:80']` (quote them) |
-| `-v ...` (all three kinds) | `volumes:` list |
-| `--env-file FILE` | `env_file:` list |
-| `-e KEY=VALUE` | `environment:` (list or map) |
-| `-i` and `-t` | `stdin_open: true` and `tty: true` |
-| `--name` | not needed (`container_name:` if you must) |
-| `--network` | not needed (default network) |
-| `--rm` | no equivalent |
-| `-d` | `docker compose up -d` |
-| start order | `depends_on:` |
+| `docker run`               | Compose                                                          |
+| -------------------------- | ---------------------------------------------------------------- |
+| image name                 | `image: 'mongo:5'`                                               |
+| `docker build` + run       | `build: ./backend` or `build: { context: ..., dockerfile: ... }` |
+| `-p HOST:CONTAINER`        | `ports: ['80:80']` (quote them)                                  |
+| `-v ...` (all three kinds) | `volumes:` list                                                  |
+| `--env-file FILE`          | `env_file:` list                                                 |
+| `-e KEY=VALUE`             | `environment:` (list or map)                                     |
+| `-i` and `-t`              | `stdin_open: true` and `tty: true`                               |
+| `--name`                   | not needed (`container_name:` if you must)                       |
+| `--network`                | not needed (default network)                                     |
+| `--rm`                     | no equivalent                                                    |
+| `-d`                       | `docker compose up -d`                                           |
+| start order                | `depends_on:`                                                    |
 
 ## The complete file from this module
 
 ```yaml
 services:
   mongodb:
-    image: 'mongo:5'
+    image: "mongo:5"
     volumes:
       - data:/data/db
     env_file:
@@ -65,7 +65,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     ports:
-      - '80:80'
+      - "80:80"
     volumes:
       - logs:/app/logs
       - ./backend:/app
@@ -78,7 +78,7 @@ services:
   frontend:
     build: ./frontend
     ports:
-      - '3000:5173'
+      - "3000:5173"
     volumes:
       - ./frontend:/app
       - /app/node_modules
@@ -110,12 +110,12 @@ docker compose config
 
 ## Naming
 
-| Thing | Default name |
-|--|--|
-| Project | Folder name, lowercased (override: `-p NAME`, top-level `name:`, `COMPOSE_PROJECT_NAME`) |
-| Container | `<project>-<service>-<number>`, e.g. `fullstack-goals-app-mongodb-1` |
-| Volume | `<project>_<name>`, e.g. `fullstack-goals-app_data` |
-| Network | `<project>_default` |
+| Thing     | Default name                                                                             |
+| --------- | ---------------------------------------------------------------------------------------- |
+| Project   | Folder name, lowercased (override: `-p NAME`, top-level `name:`, `COMPOSE_PROJECT_NAME`) |
+| Container | `<project>-<service>-<number>`, e.g. `fullstack-goals-app-mongodb-1`                     |
+| Volume    | `<project>_<name>`, e.g. `fullstack-goals-app_data`                                      |
+| Network   | `<project>_default`                                                                      |
 
 - The number lets one service run as several containers (`--scale backend=3`), because container names must be unique.
 - The project prefix isolates projects from each other on one machine.
@@ -140,19 +140,20 @@ docker compose down -v             # ALSO delete named volumes (data lost)
 docker compose config              # validate and print the resolved file
 ```
 
-| | `stop` | `down` | `down -v` |
-|--|--|--|--|
-| Containers | kept (stopped) | removed | removed |
-| Network | kept | removed | removed |
-| Named volumes | kept | kept | **deleted** |
-| Bind mounts | untouched | untouched | untouched |
+|               | `stop`         | `down`    | `down -v`   |
+| ------------- | -------------- | --------- | ----------- |
+| Containers    | kept (stopped) | removed   | removed     |
+| Network       | kept           | removed   | removed     |
+| Named volumes | kept           | kept      | **deleted** |
+| Bind mounts   | untouched      | untouched | untouched   |
 
 ## Installing Compose
 
 - **Windows and macOS:** bundled with Docker Desktop.
 - **Linux:** install the **Compose plugin** (`docker-compose-plugin` via Docker's apt repo, or the manual binary in `cli-plugins`). Check with `docker compose version`.
 - On a fresh EC2 box, add your user to the `docker` group (`sudo usermod -aG docker $USER`), then log out and back in. That group is effectively root-equivalent.
-<!-- 
+
+<!--
 ## Gotchas
 
 - **`port is already allocated` or `name already in use` on first `up`:** leftovers from the manual setup (`goals-node`, `goals-react`, `mongodb`), or something else on port 80. Check `docker ps -a`.

@@ -10,7 +10,6 @@ docker compose version
 
 If it prints a version, you're done. If you get `docker: 'compose' is not a docker command`, install it using one of the options below.
 
-
 ## Option 1: Install from Docker's apt repository (Ubuntu/Debian, recommended)
 
 This installs Docker Engine and the Compose plugin together, and keeps both updated with `apt upgrade`. On Ubuntu:

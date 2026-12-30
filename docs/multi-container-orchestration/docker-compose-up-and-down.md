@@ -56,9 +56,10 @@ docker compose down
 This **stops and removes** the containers and the default network.
 
 ::: info `stop` vs `down`
+
 - `docker compose stop`: containers are stopped but **still exist** (like `docker stop`).
 - `docker compose down`: containers and the network are **removed**.
-:::
+  :::
 
 ### Volumes survive `down`
 
@@ -91,13 +92,13 @@ If `up` fails with `port is already allocated` or `name already in use`, leftove
 
 ## Summary
 
-| Command | What it does |
-|--|--|
-| `docker compose up` | Create and start everything (attached) |
-| `docker compose up -d` | Same, in the background |
-| `docker compose up --build` | Rebuild images first |
-| `docker compose ps` | List the project's containers |
-| `docker compose logs -f [service]` | Follow logs |
-| `docker compose stop` / `start` | Stop / start without removing |
-| `docker compose down` | Remove containers and network (**volumes stay**) |
-| `docker compose down -v` | Also delete named volumes (**data is lost**) |
+| Command                            | What it does                                     |
+| ---------------------------------- | ------------------------------------------------ |
+| `docker compose up`                | Create and start everything (attached)           |
+| `docker compose up -d`             | Same, in the background                          |
+| `docker compose up --build`        | Rebuild images first                             |
+| `docker compose ps`                | List the project's containers                    |
+| `docker compose logs -f [service]` | Follow logs                                      |
+| `docker compose stop` / `start`    | Stop / start without removing                    |
+| `docker compose down`              | Remove containers and network (**volumes stay**) |
+| `docker compose down -v`           | Also delete named volumes (**data is lost**)     |

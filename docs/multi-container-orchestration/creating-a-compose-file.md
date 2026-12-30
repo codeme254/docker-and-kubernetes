@@ -46,7 +46,7 @@ As a Compose service:
 ```yaml
 services:
   mongodb:
-    image: 'mongo:5'
+    image: "mongo:5"
     volumes:
       - data:/data/db
     env_file:
@@ -56,15 +56,15 @@ volumes:
   data:
 ```
 
-| `docker run` | Compose key | Notes |
-|--|--|--|
-| `mongo:5` (the image) | `image: 'mongo:5'` | Use a pre-built image. Keep the tag pinned. |
-| `-v data:/data/db` | `volumes:` (list) | Same `NAME:PATH` format. |
-| `--env-file ../mongo.env` | `env_file:` (list) | Variables are loaded from the file into the container. |
-| `--name mongodb` | not needed | Compose names containers itself. See below. |
-| `--network goals-net` | not needed | Compose creates a network for you. |
-| `--rm` | no equivalent | See below. |
-| `-d` | `docker compose up -d` | Detached is chosen when you start, not in the file. |
+| `docker run`              | Compose key            | Notes                                                  |
+| ------------------------- | ---------------------- | ------------------------------------------------------ |
+| `mongo:5` (the image)     | `image: 'mongo:5'`     | Use a pre-built image. Keep the tag pinned.            |
+| `-v data:/data/db`        | `volumes:` (list)      | Same `NAME:PATH` format.                               |
+| `--env-file ../mongo.env` | `env_file:` (list)     | Variables are loaded from the file into the container. |
+| `--name mongodb`          | not needed             | Compose names containers itself. See below.            |
+| `--network goals-net`     | not needed             | Compose creates a network for you.                     |
+| `--rm`                    | no equivalent          | See below.                                             |
+| `-d`                      | `docker compose up -d` | Detached is chosen when you start, not in the file.    |
 
 ### `volumes` (top-level)
 
@@ -84,7 +84,6 @@ Bind mounts (`./backend:/app`) and anonymous volumes (`/app/node_modules`) are *
 - `environment:` sets variables directly in the YAML, as a list (`- KEY=value`) or a map (`KEY: value`).
 
 Use `env_file` for the Mongo credentials, so they stay out of the YAML you commit.
-
 
 ### No `--rm`, no `--name`, no `--network`
 
@@ -126,31 +125,31 @@ MSYS_NO_PATHCONV=1 docker run --rm -d --name goals-node \
 As a Compose service (added to the same file):
 
 ```yaml
-  backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
-    ports:
-      - '80:80'
-    volumes:
-      - logs:/app/logs
-      - ./backend:/app
-      - /app/node_modules
-    env_file:
-      - ./backend/.env
-    depends_on:
-      - mongodb
+backend:
+  build:
+    context: ./backend
+    dockerfile: Dockerfile
+  ports:
+    - "80:80"
+  volumes:
+    - logs:/app/logs
+    - ./backend:/app
+    - /app/node_modules
+  env_file:
+    - ./backend/.env
+  depends_on:
+    - mongodb
 ```
 
-| Key | What it does | `docker run` equivalent |
-|--|--|--|
-| `build` | Builds the image from a Dockerfile before starting the container. | `docker build -t goals-node ./backend`, then running that image |
-| `build.context` | The folder sent to the build, which `COPY` paths resolve against. | the `.` or path in `docker build` |
-| `build.dockerfile` | The Dockerfile's name inside the context. Optional if it's called `Dockerfile`. | `-f` |
-| `ports` | Publishes ports as `HOST:CONTAINER`. | `-p 80:80` |
-| `volumes` | Named volume, bind mount and anonymous volume, in one list. | `-v` (three times) |
-| `env_file` | Loads variables from a file. | `--env-file` |
-| `depends_on` | Starts `mongodb` before `backend`. | (no equivalent) |
+| Key                | What it does                                                                    | `docker run` equivalent                                         |
+| ------------------ | ------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `build`            | Builds the image from a Dockerfile before starting the container.               | `docker build -t goals-node ./backend`, then running that image |
+| `build.context`    | The folder sent to the build, which `COPY` paths resolve against.               | the `.` or path in `docker build`                               |
+| `build.dockerfile` | The Dockerfile's name inside the context. Optional if it's called `Dockerfile`. | `-f`                                                            |
+| `ports`            | Publishes ports as `HOST:CONTAINER`.                                            | `-p 80:80`                                                      |
+| `volumes`          | Named volume, bind mount and anonymous volume, in one list.                     | `-v` (three times)                                              |
+| `env_file`         | Loads variables from a file.                                                    | `--env-file`                                                    |
+| `depends_on`       | Starts `mongodb` before `backend`.                                              | (no equivalent)                                                 |
 
 In its simplest form, `build` takes just a path, and Compose looks for a file named `Dockerfile` there:
 
@@ -182,27 +181,27 @@ MSYS_NO_PATHCONV=1 docker run --rm --name goals-react -it -dp 3000:5173 \
 As a Compose service:
 
 ```yaml
-  frontend:
-    build: ./frontend
-    ports:
-      - '3000:5173'
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
-    stdin_open: true
-    tty: true
-    depends_on:
-      - backend
+frontend:
+  build: ./frontend
+  ports:
+    - "3000:5173"
+  volumes:
+    - ./frontend:/app
+    - /app/node_modules
+  stdin_open: true
+  tty: true
+  depends_on:
+    - backend
 ```
 
-| Key | What it does | `docker run` equivalent |
-|--|--|--|
-| `build: ./frontend` | Builds from `frontend/Dockerfile` (shorthand). | `docker build` |
-| `ports` | Host 3000 to Vite's 5173. | `-p 3000:5173` |
-| `volumes` | Bind mount for live code, anonymous volume to protect `node_modules`. | `-v` (twice) |
-| `stdin_open: true` | Keeps STDIN open. | `-i` |
-| `tty: true` | Allocates a pseudo-terminal. | `-t` |
-| `depends_on` | Start order. | (none) |
+| Key                 | What it does                                                          | `docker run` equivalent |
+| ------------------- | --------------------------------------------------------------------- | ----------------------- |
+| `build: ./frontend` | Builds from `frontend/Dockerfile` (shorthand).                        | `docker build`          |
+| `ports`             | Host 3000 to Vite's 5173.                                             | `-p 3000:5173`          |
+| `volumes`           | Bind mount for live code, anonymous volume to protect `node_modules`. | `-v` (twice)            |
+| `stdin_open: true`  | Keeps STDIN open.                                                     | `-i`                    |
+| `tty: true`         | Allocates a pseudo-terminal.                                          | `-t`                    |
+| `depends_on`        | Start order.                                                          | (none)                  |
 
 ### Notes on the keys
 
@@ -215,7 +214,7 @@ As a Compose service:
 ```yaml
 services:
   mongodb:
-    image: 'mongo:5'
+    image: "mongo:5"
     volumes:
       - data:/data/db
     env_file:
@@ -226,7 +225,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     ports:
-      - '80:80'
+      - "80:80"
     volumes:
       - logs:/app/logs
       - ./backend:/app
@@ -239,7 +238,7 @@ services:
   frontend:
     build: ./frontend
     ports:
-      - '3000:5173'
+      - "3000:5173"
     volumes:
       - ./frontend:/app
       - /app/node_modules
