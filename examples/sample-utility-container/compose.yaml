@@ -1,0 +1,5 @@
+services:
+  mynpm2:
+    build: ./
+    volumes:
+      - ./:/app
