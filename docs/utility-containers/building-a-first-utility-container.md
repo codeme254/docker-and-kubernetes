@@ -42,13 +42,13 @@ docker run --rm -it -v "%cd%:/app" node-util npm init -y
 
 What each part does:
 
-| Part | Purpose |
-|--|--|
-| `--rm` | Remove the container when the job is done |
-| `-it` | Interactive terminal. Not needed with `-y` (no questions are asked), but required for plain `npm init` |
-| `-v "$(pwd)":/app` | **Bind mount**: your current folder is mounted at `/app` in the container |
-| `node-util` | Our image |
-| `npm init -y` | The command, which replaces the image's default `CMD` |
+| Part               | Purpose                                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------ |
+| `--rm`             | Remove the container when the job is done                                                              |
+| `-it`              | Interactive terminal. Not needed with `-y` (no questions are asked), but required for plain `npm init` |
+| `-v "$(pwd)":/app` | **Bind mount**: your current folder is mounted at `/app` in the container                              |
+| `node-util`        | Our image                                                                                              |
+| `npm init -y`      | The command, which replaces the image's default `CMD`                                                  |
 
 ## What happens
 
@@ -83,6 +83,7 @@ The `node` image runs as **root** by default. On Docker Desktop for Windows you 
 ```bash
 docker run --rm -v "$(pwd)":/app --user "$(id -u):$(id -g)" node-util npm init -y
 ```
+
 :::
 
 ::: warning Only mount what the tool needs

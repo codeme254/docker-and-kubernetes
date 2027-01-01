@@ -41,10 +41,11 @@ docker rm -f node-container
 ```
 
 ::: tip Good to know about `exec`
+
 - It only works on a **running** container. On a stopped one, you get an error.
 - It runs in the container's working directory (`WORKDIR`), unless you pass `-w`.
 - Use `-it` when the command needs interaction, like prompts or a shell (`docker exec -it node-container sh`).
-:::
+  :::
 
 ## `docker run`: override the command
 
@@ -67,12 +68,12 @@ docker run --rm node:24-bookworm-slim ls /
 
 ## `exec` vs. `run` with a command
 
-| | `docker exec` | `docker run IMAGE COMMAND` |
-|--|--|--|
-| Container | Uses an **existing, running** one | Creates a **new** one |
-| Default command | Still running alongside | **Replaced** by yours |
-| When it ends | The container keeps running | The container exits |
-| Typical use | Debug or inspect a running app, run a quick task in it | **Utility containers**: one job, then exit |
+|                 | `docker exec`                                          | `docker run IMAGE COMMAND`                 |
+| --------------- | ------------------------------------------------------ | ------------------------------------------ |
+| Container       | Uses an **existing, running** one                      | Creates a **new** one                      |
+| Default command | Still running alongside                                | **Replaced** by yours                      |
+| When it ends    | The container keeps running                            | The container exits                        |
+| Typical use     | Debug or inspect a running app, run a quick task in it | **Utility containers**: one job, then exit |
 
 For utility containers, `docker run IMAGE COMMAND` is the better fit: nothing needs to keep running, and with `--rm` nothing is left behind.
 

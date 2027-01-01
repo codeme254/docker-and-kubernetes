@@ -217,14 +217,23 @@ export default defineConfig({
             collapsed: true,
             base: "/utility-containers/",
             items: [
-              { text: "What are Utility Containers?", link: "what-are-utility-containers.md" },
-              { text: "Different Ways of Running Commands in Containers", link: "different-ways-of-running-commands-in-containers.md" },
-              { text: "Building a First Utility Container", link: "building-a-first-utility-container.md" },
+              {
+                text: "What are Utility Containers?",
+                link: "what-are-utility-containers.md",
+              },
+              {
+                text: "Different Ways of Running Commands in Containers",
+                link: "different-ways-of-running-commands-in-containers.md",
+              },
+              {
+                text: "Building a First Utility Container",
+                link: "building-a-first-utility-container.md",
+              },
               { text: "Utilizing ENTRYPOINT", link: "utilizing-ENTRYPOINT.md" },
               { text: "Using Docker Compose", link: "using-docker-compose.md" },
               { text: "Module Summary", link: "summary.md" },
-            ]
-          }
+            ],
+          },
         ],
       },
     ],

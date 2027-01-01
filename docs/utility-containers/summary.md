@@ -8,11 +8,11 @@ A **utility container** holds only an **environment** (a runtime or a tool), wit
 - It means a tool, its runtime and its exact version live in an image instead of on your machine.
 - Our example: running `npm init` and `npm install` with **no Node installed on the host**.
 
-| | Application container | Utility container |
-|--|--|--|
+|          | Application container   | Utility container      |
+| -------- | ----------------------- | ---------------------- |
 | Contains | Your code + environment | Only a tool or runtime |
-| Starts | Your app | The command you pass |
-| Lifetime | Long-running | Do a job, exit |
+| Starts   | Your app                | The command you pass   |
+| Lifetime | Long-running            | Do a job, exit         |
 
 ## When it's worth it
 
@@ -24,12 +24,12 @@ A **utility container** holds only an **environment** (a runtime or a tool), wit
 
 ## Ways to run a command in a container
 
-| | `docker exec` | `docker run IMAGE COMMAND` |
-|--|--|--|
-| Container | An **existing, running** one | A **new** one |
-| Default command | Keeps running alongside | **Replaced** by yours |
-| When it ends | Container keeps running | Container exits |
-| Best for | Debugging a running app | **Utility containers** |
+|                 | `docker exec`                | `docker run IMAGE COMMAND` |
+| --------------- | ---------------------------- | -------------------------- |
+| Container       | An **existing, running** one | A **new** one              |
+| Default command | Keeps running alongside      | **Replaced** by yours      |
+| When it ends    | Container keeps running      | Container exits            |
+| Best for        | Debugging a running app      | **Utility containers**     |
 
 ```bash
 docker exec -it node-container npm init                       # in a running container
@@ -57,10 +57,10 @@ docker build -t mynpm .
 
 ## `CMD` vs. `ENTRYPOINT`
 
-| Instruction | What you type after the image name |
-|--|--|
-| `CMD` | **Replaces** it |
-| `ENTRYPOINT` | Is **appended** as arguments |
+| Instruction  | What you type after the image name |
+| ------------ | ---------------------------------- |
+| `CMD`        | **Replaces** it                    |
+| `ENTRYPOINT` | Is **appended** as arguments       |
 
 - Use the **exec form** (`["npm"]`). The shell form ignores appended arguments.
 - Setting your own `ENTRYPOINT` **replaces** the base image's entrypoint and **resets** its inherited `CMD`.
@@ -93,12 +93,12 @@ docker run --rm -it -v "%cd%:/app" mynpm init -y
 
 :::
 
-| Part | Purpose |
-|--|--|
-| `--rm` | Remove the container after the job |
-| `-it` | Interactive terminal (needed for prompts, not for `-y`) |
-| `-v ...:/app` | Bind mount, so files land in your host folder |
-| `mynpm init -y` | Image, then arguments appended to `npm` |
+| Part            | Purpose                                                 |
+| --------------- | ------------------------------------------------------- |
+| `--rm`          | Remove the container after the job                      |
+| `-it`           | Interactive terminal (needed for prompts, not for `-y`) |
+| `-v ...:/app`   | Bind mount, so files land in your host folder           |
+| `mynpm init -y` | Image, then arguments appended to `npm`                 |
 
 - `node_modules` is built on **Linux**. Native packages may not work if you later run the project directly on Windows. Add it to `.gitignore`.
 
@@ -142,7 +142,8 @@ docker compose rm                                        # remove stopped contai
 - **Mount only what the tool needs**, and use `:ro` when it only reads. A bind mount gives the container write access to that folder.
 - **Run from the project folder**, not a parent such as your home directory.
 - **Linux and EC2:** files created in the container are owned by root. Add `--user "$(id -u):$(id -g)"` (or `user:` in Compose).
-<!-- 
+
+<!--
 ## Gotchas
 
 - **`package.json` vanished:** it was written inside the container, not a bind mount. Check the `-v` flag.

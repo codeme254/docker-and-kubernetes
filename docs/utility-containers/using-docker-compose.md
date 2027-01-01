@@ -12,10 +12,10 @@ services:
       - ./:/app
 ```
 
-| Key | Replaces |
-|--|--|
-| `build: ./` | `docker build -t mynpm .`, using the `Dockerfile` in this folder |
-| `volumes: ./:/app` | `-v "$(pwd)":/app`, with no shell-specific path syntax |
+| Key                | Replaces                                                         |
+| ------------------ | ---------------------------------------------------------------- |
+| `build: ./`        | `docker build -t mynpm .`, using the `Dockerfile` in this folder |
+| `volumes: ./:/app` | `-v "$(pwd)":/app`, with no shell-specific path syntax           |
 
 The `ENTRYPOINT ["npm"]` from the `Dockerfile` still applies, so whatever we pass after the service name becomes an argument to `npm`.
 

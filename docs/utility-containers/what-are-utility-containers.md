@@ -4,12 +4,12 @@ Up to this point, we've worked with **application containers**: containers that 
 
 **Utility containers** are different. They contain **only an environment** (a runtime or a tool), and **no application**. Nothing starts when you run them. Instead, you run them together with a **command you specify**, they execute that one task, and they exit.
 
-| | Application container | Utility container |
-|--|--|--|
-| Contains | Your code + its environment | Only a tool or runtime |
-| Starts | Your app (`CMD ["node", "app.js"]`) | Whatever command you pass at run time |
-| Lifetime | Long-running (a server) | Short-lived (do a job, exit) |
-| Example | The goals backend | `node` image running `npm init` |
+|          | Application container               | Utility container                     |
+| -------- | ----------------------------------- | ------------------------------------- |
+| Contains | Your code + its environment         | Only a tool or runtime                |
+| Starts   | Your app (`CMD ["node", "app.js"]`) | Whatever command you pass at run time |
+| Lifetime | Long-running (a server)             | Short-lived (do a job, exit)          |
+| Example  | The goals backend                   | `node` image running `npm init`       |
 
 ::: info "Utility container" is a pattern, not a Docker feature
 Docker has no special "utility container" type. It's a regular image and a regular container. What makes it a utility container is **how you use it**: a tool in an image, a command on the command line, and a disposable container.
